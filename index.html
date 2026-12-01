@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Branch-and-Bound for Integer Programming</title>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <p class="back"><a href="https://hcharkhgard.github.io/foundations-of-optimization/">&larr; All tools</a></p>
+  <p class="eyebrow">Course toolkit</p>
+  <h1>Branch-and-Bound for Integer Programming</h1>
+  <p class="lead">An interactive tool that solves an integer program with Branch-and-Bound. Run the algorithm step by step, inspect every node of the search tree, and see the final optimal solution.</p>
+  <ul class="meta">
+    <li><b>Course</b> Foundations of Optimization</li>
+    <li><b>Method</b> LP relaxation, branching, bounding, pruning</li>
+    <li><b>Source</b> <a href="https://github.com/">GitHub repository</a></li>
+  </ul>
+
+  <section id="problem">
+    <h2>1. Problem formulation</h2>
+    <p><b>Maximize</b></p>
+    <p class="math">z = 8x<sub>1</sub> + 11x<sub>2</sub></p>
+    <p><b>Subject to</b></p>
+    <p class="math">5x<sub>1</sub> + 7x<sub>2</sub> ≤ 40<br>
+       4x<sub>1</sub> + 2x<sub>2</sub> ≤ 24<br>
+       x<sub>1</sub>, x<sub>2</sub> ≥ 0, &nbsp; x<sub>1</sub>, x<sub>2</sub> ∈ ℤ</p>
+  </section>
+
+  <section id="relax">
+    <h2>2. LP relaxation (root node)</h2>
+    <p>Dropping the integrality requirement gives a linear program whose optimum is an upper bound on the integer optimum.</p>
+    <div id="root-info" class="box"></div>
+  </section>
+
+  <section id="bb">
+    <h2>3. Branch-and-Bound</h2>
+    <div class="controls">
+      <button id="btn-step">Step</button>
+      <button id="btn-run">Run to end</button>
+      <button id="btn-reset">Reset</button>
+      <label>Node selection
+        <select id="sel-rule">
+          <option value="dfs">Depth-first</option>
+          <option value="best">Best-bound</option>
+        </select>
+      </label>
+    </div>
+    <p class="legend">
+      <span class="sw s-pending"></span>Not yet solved
+      <span class="sw s-branched"></span>Branched
+      <span class="sw s-integer"></span>Integer solution
+      <span class="sw s-best"></span>Incumbent
+      <span class="sw s-pruned"></span>Pruned by bound
+      <span class="sw s-infeasible"></span>Infeasible
+    </p>
+    <div id="msg" class="box"></div>
+    <div id="tree-wrap"><svg id="tree"></svg></div>
+    <p class="hint">Click any node to inspect it.</p>
+    <div class="two">
+      <div id="detail" class="box"></div>
+      <div><svg id="plot" viewBox="0 0 380 380"></svg></div>
+    </div>
+  </section>
+
+  <section id="results">
+    <h2>4. Final results</h2>
+    <div id="final" class="box">Run the algorithm to completion to see the result.</div>
+  </section>
+  <footer>Built as a course assignment for Foundations of Optimization. Intended solely for teaching and learning.</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
